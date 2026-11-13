@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import TransparentLogo from "./TransparentLogo";
 import Members from "./Members";
 import Attendance from "./Attendance";
-import Payment from "./payment";
+import Payment from "./Payment";
 import Trainer from "./Trainer";
 import Class from "./Class";
 import Equipment from "./Equipment";
