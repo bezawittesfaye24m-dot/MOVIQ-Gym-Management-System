@@ -1,0 +1,984 @@
+
+/* ========================================
+   MOVIQ PAYMENT MANAGEMENT
+======================================== */
+
+.payment-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  color: #f1f3ef;
+  font-family: "Inter", sans-serif;
+  padding: 8px 4px 24px;
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(rgba(5, 8, 6, 0.55), rgba(5, 8, 6, 0.72)),
+    url("/payment-gym-bg.png") center / cover fixed no-repeat;
+
+  --payment-green: #a9ef26;
+  --payment-muted: #929991;
+  --payment-panel: rgba(13, 17, 15, 0.82);
+  --payment-border: #29322c;
+}
+
+.payment-page * {
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.payment-header {
+  position: relative;
+  min-height: 125px;
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(5, 8, 6, 0.35);
+  border: 1px solid var(--payment-border);
+}
+
+.payment-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+  z-index: 1;
+}
+
+.payment-title > svg {
+  color: var(--payment-green);
+  width: 38px;
+  height: 38px;
+}
+
+.payment-title h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  color: #f1f3ef;
+}
+
+.payment-title h1 span {
+  color: var(--payment-green);
+}
+
+.payment-title p {
+  margin: 0;
+  color: #c0c7c1;
+  font-size: 13px;
+}
+
+/* STATISTICS */
+
+.payment-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.payment-stat-card {
+  min-width: 0;
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--payment-panel);
+  border: 1px solid var(--payment-border);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.payment-stat-card:hover {
+  border-color: var(--payment-green);
+  transform: translateY(-2px);
+}
+
+.payment-stat-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: var(--payment-green);
+  background: rgba(169, 239, 38, 0.10);
+  border-radius: 11px;
+}
+
+.payment-stat-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.payment-stat-card p {
+  margin: 0 0 5px;
+  color: var(--payment-muted);
+  font-size: 12px;
+}
+
+.payment-stat-card h2 {
+  margin: 0;
+  font-size: clamp(15px, 1.5vw, 20px);
+  font-weight: 800;
+  color: #f1f3ef;
+}
+
+.payment-growth {
+  display: block;
+  margin-top: 5px;
+  color: var(--payment-green);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.payment-warning {
+  display: block;
+  margin-top: 5px;
+  color: #ffb43f;
+  font-size: 10px;
+}
+
+.pending-icon {
+  color: #ffb43f;
+  background: rgba(255, 180, 63, 0.10);
+}
+
+/* MAIN GRID */
+
+.payment-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.payment-left,
+.payment-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* PANELS */
+
+.payment-panel {
+  min-width: 0;
+  padding: 16px;
+  background: var(--payment-panel);
+  border: 1px solid var(--payment-border);
+  border-radius: 13px;
+}
+
+.payment-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.payment-section-heading > svg {
+  width: 24px;
+  height: 24px;
+  color: var(--payment-green);
+  flex-shrink: 0;
+}
+
+.payment-section-heading h2 {
+  margin: 0;
+  color: #f1f3ef;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+/* PLAN CARDS */
+
+.payment-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.payment-plan-card {
+  position: relative;
+  min-width: 0;
+  min-height: 158px;
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #f1f3ef;
+  background: linear-gradient(145deg, #171c19, #0c100e);
+  border: 1px solid #343d36;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.payment-plan-card:hover {
+  border-color: var(--payment-green);
+  transform: translateY(-2px);
+}
+
+.payment-plan-card.selected {
+  border: 2px solid var(--payment-green);
+  background: linear-gradient(145deg, rgba(169, 239, 38, 0.13), #0c100e);
+  box-shadow: 0 0 16px rgba(169, 239, 38, 0.10);
+}
+
+.plan-icon {
+  color: var(--payment-green);
+  margin-bottom: 9px;
+}
+
+.payment-plan-card h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.payment-plan-card p {
+  margin: 0 0 8px;
+  color: #aeb6af;
+  font-size: 11px;
+}
+
+.plan-price {
+  color: var(--payment-green);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.plan-price small {
+  color: #d4d9d4;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.plan-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  color: #080b07;
+  background: var(--payment-green);
+  border-radius: 50%;
+}
+
+/* DURATION */
+
+.payment-duration {
+  margin-top: 17px;
+}
+
+.payment-duration h3,
+.payment-methods h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.duration-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.duration-btn {
+  min-height: 39px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  color: #e7ebe7;
+  background: #101512;
+  border: 1px solid #343d36;
+  border-radius: 9px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.duration-btn:hover {
+  border-color: var(--payment-green);
+}
+
+.duration-btn.active {
+  color: #080b07;
+  background: var(--payment-green);
+  border-color: var(--payment-green);
+  font-weight: 750;
+}
+
+/* PAYMENT METHODS */
+
+.payment-methods {
+  margin-top: 17px;
+}
+
+.payment-method-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.payment-method {
+  min-width: 0;
+  min-height: 41px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px;
+  color: #e8ece8;
+  background: #101512;
+  border: 1px solid #303a32;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.payment-method:hover {
+  border-color: var(--payment-green);
+}
+
+.payment-method.selected {
+  border-color: var(--payment-green);
+  background: rgba(169, 239, 38, 0.08);
+}
+
+.payment-method > svg:first-child {
+  color: var(--payment-green);
+  flex-shrink: 0;
+}
+
+.payment-method span {
+  font-size: 11px;
+  text-align: left;
+}
+
+.payment-method .method-check {
+  margin-left: auto;
+  color: var(--payment-green);
+  flex-shrink: 0;
+}
+
+/* PAYMENT HISTORY */
+
+.history-panel {
+  overflow: hidden;
+}
+
+.history-heading {
+  margin-bottom: 12px;
+}
+
+.history-heading button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 5px;
+  color: var(--payment-green);
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.payment-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+  scrollbar-width: thin;
+}
+
+.payment-table {
+  width: 100%;
+  min-width: 1250px;
+  border-collapse: separate;
+  border-spacing: 0 5px;
+  text-align: left;
+}
+
+.payment-table th {
+  padding: 10px 14px;
+  color: #929991;
+  background: #171d19;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.payment-table td {
+  padding: 11px 14px;
+  color: #e6ebe6;
+  background: #101310;
+  border-top: 1px solid #222823;
+  border-bottom: 1px solid #222823;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.payment-table td:first-child {
+  border-left: 1px solid #222823;
+  border-radius: 9px 0 0 9px;
+}
+
+.payment-table td:last-child {
+  border-right: 1px solid #222823;
+  border-radius: 0 9px 9px 0;
+}
+
+.payment-table tbody tr:hover td {
+  background: #171c16;
+}
+
+.payment-table tbody tr:last-child td {
+  border-bottom: 1px solid #222823;
+}
+
+.payment-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.payment-status.paid {
+  color: #a9ef26;
+  background: rgba(169, 239, 38, 0.10);
+}
+
+.payment-status.pending {
+  color: #ffb43f;
+  background: rgba(255, 180, 63, 0.10);
+}
+
+.payment-status.failed {
+  color: #ff6868;
+  background: rgba(255, 104, 104, 0.10);
+}
+
+.receipt-button {
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  color: #e9eee9;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.receipt-button:hover {
+  color: var(--payment-green);
+}
+
+.history-member-name {
+  color: #f1f3ef;
+  font-weight: 700;
+}
+
+.history-trainer-name {
+  min-width: 160px;
+  color: #a9ef26;
+  font-size: 12px;
+}
+
+.history-total {
+  color: #a9ef26;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* PAYMENT SUMMARY */
+
+.summary-panel {
+  border-color: #354138;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+  font-size: 13px;
+}
+
+.summary-row span {
+  color: #b6beb7;
+}
+
+.summary-row strong {
+  color: #f1f3ef;
+  text-align: right;
+}
+
+.total-row {
+  padding: 16px 0;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  border-top: 1px solid #343d36;
+  border-bottom: 1px solid #343d36;
+}
+
+.total-row strong {
+  color: var(--payment-green);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.summary-method h3 {
+  margin: 0 0 9px;
+  font-size: 14px;
+}
+
+.selected-method-name {
+  padding: 11px;
+  color: var(--payment-green);
+  background: rgba(169, 239, 38, 0.08);
+  border: 1px solid #3d5128;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.pay-now-button {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 17px;
+  color: #080b07;
+  background: var(--payment-green);
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pay-now-button:hover {
+  background: #baff47;
+  box-shadow: 0 0 17px rgba(169, 239, 38, 0.22);
+  transform: translateY(-1px);
+}
+
+.payment-demo-message {
+  margin: 12px 0 0;
+  padding: 10px;
+  color: #d9e9c6;
+  background: rgba(169, 239, 38, 0.08);
+  border: 1px solid #435c2a;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* UPCOMING REMINDER */
+
+.payment-reminder {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 17px;
+  background: linear-gradient(120deg, rgba(169, 239, 38, 0.12), #101612);
+  border: 1px solid #435b2b;
+  border-radius: 12px;
+}
+
+.reminder-icon {
+  color: var(--payment-green);
+  flex-shrink: 0;
+}
+
+.payment-reminder h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+.payment-reminder p {
+  margin: 0 0 6px;
+  color: #dce2dc;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.payment-reminder p strong {
+  color: var(--payment-green);
+}
+
+.payment-reminder span {
+  color: #9da79e;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* MULTI-WORKOUT + TRAINER OPTIONS */
+
+.workout-heading {
+  margin-top: 20px;
+}
+
+.selection-hint {
+  margin-left: auto;
+  color: var(--payment-green);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.trainer-selection-area {
+  margin-top: 20px;
+  padding: 15px;
+  background: rgba(11, 16, 13, 0.85);
+  border: 1px solid #303b32;
+  border-radius: 12px;
+}
+
+.trainer-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.trainer-section-title > svg {
+  color: var(--payment-green);
+  flex-shrink: 0;
+}
+
+.trainer-section-title h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.trainer-section-title p {
+  margin: 0;
+  color: var(--payment-muted);
+  font-size: 11px;
+}
+
+.trainer-workout-row {
+  padding: 13px 0;
+  border-top: 1px solid #29322c;
+}
+
+.trainer-workout-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.trainer-workout-top strong {
+  font-size: 13px;
+}
+
+.trainer-workout-top span {
+  color: var(--payment-green);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.trainer-choice-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.trainer-choice {
+  min-height: 38px;
+  padding: 8px;
+  color: #dce2dc;
+  background: #151b17;
+  border: 1px solid #354038;
+  border-radius: 8px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.trainer-choice:hover {
+  border-color: var(--payment-green);
+}
+
+.trainer-choice.active {
+  color: #080b07;
+  background: var(--payment-green);
+  border-color: var(--payment-green);
+  font-weight: 750;
+}
+
+.trainer-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 10px;
+  padding: 10px;
+  color: var(--payment-green);
+  background: #121914;
+  border: 1px solid #354b2a;
+  border-radius: 8px;
+}
+
+.trainer-dropdown select {
+  width: 100%;
+  min-width: 0;
+  color: #f1f3ef;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.trainer-dropdown select option {
+  color: #f1f3ef;
+  background: #101512;
+}
+
+.summary-detail {
+  margin-bottom: 10px;
+  padding-left: 12px;
+  font-size: 11px;
+}
+
+.summary-detail span {
+  color: #89938a;
+}
+
+.summary-detail strong {
+  color: #c9d2c9;
+}
+
+.pay-now-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* PAYMENT BRAND LOGOS */
+
+.payment-method-logo {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 5px;
+  background: #fff;
+  padding: 2px;
+}
+
+.payment-method-logo.telebirr,
+.payment-method-logo.cbe {
+  object-fit: contain;
+}
+
+/* MEMBER SELECT */
+
+.payment-member-select {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  color: #f1f3ef;
+  background: #101512;
+  border: 1px solid #343d36;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.payment-member-select:focus,
+.trainer-dropdown:focus-within {
+  border-color: var(--payment-green);
+}
+
+.payment-member-select option {
+  color: #f1f3ef;
+  background: #101512;
+}
+
+/* FULL-WIDTH PAYMENT HISTORY */
+
+.payment-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.payment-main-grid .history-panel {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-top: 0;
+}
+
+.history-panel .payment-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.history-panel .payment-table {
+  width: 100%;
+  min-width: 1250px;
+  border-collapse: separate;
+  table-layout: auto;
+}
+
+.history-panel .payment-table th,
+.history-panel .payment-table td {
+  padding: 13px 16px;
+  white-space: nowrap;
+}
+
+.history-panel .payment-table tbody tr {
+  height: auto;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1150px) {
+  .payment-main-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .payment-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .payment-right {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 900px) {
+  .payment-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-main-grid .history-panel {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 650px) {
+  .payment-page {
+    padding: 5px 0 18px;
+    background-attachment: scroll;
+  }
+
+  .payment-header {
+    min-height: 105px;
+    padding: 15px;
+  }
+
+  .payment-title {
+    gap: 10px;
+  }
+
+  .payment-title > svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .payment-title h1 {
+    font-size: 23px;
+  }
+
+  .payment-title p {
+    font-size: 11px;
+  }
+
+  .payment-stats {
+    gap: 8px;
+  }
+
+  .payment-stat-card {
+    min-height: 78px;
+    padding: 9px;
+    gap: 8px;
+  }
+
+  .payment-stat-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .payment-stat-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .payment-stat-card p {
+    font-size: 10px;
+  }
+
+  .payment-stat-card h2 {
+    font-size: 14px;
+  }
+
+  .payment-plan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-plan-card {
+    min-height: 130px;
+  }
+
+  .duration-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .payment-right {
+    display: flex;
+  }
+
+  .payment-panel {
+    padding: 12px;
+  }
+
+  .payment-section-heading h2 {
+    font-size: 15px;
+  }
+
+  .trainer-choice-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .trainer-workout-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 380px) {
+  .payment-method-grid {
+    grid-template-columns: 1fr;
+  }
+}

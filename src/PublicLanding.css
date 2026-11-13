@@ -1,0 +1,794 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --moviq-green: #a9ef26;
+  --moviq-green-dark: #8bc91d;
+  --moviq-black: #080a08;
+  --moviq-panel: #151a14;
+  --moviq-white: #ffffff;
+  --moviq-muted: #b8c0b3;
+  --moviq-border: #30382c;
+}
+
+.moviq-public {
+  min-height: 100vh;
+  background: var(--moviq-black);
+  color: var(--moviq-white);
+  font-family: 'Poppins', sans-serif;
+}
+
+.moviq-public * {
+  box-sizing: border-box;
+}
+
+.moviq-public a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.moviq-public button,
+.moviq-public input,
+.moviq-public select {
+  font-family: inherit;
+}
+
+/* HEADER */
+
+.moviq-public-header {
+  min-height: 72px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #090b09;
+  border-bottom: 1px solid #283024;
+}
+
+.moviq-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--moviq-green) !important;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.moviq-brand img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.moviq-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  color: #e0e5dc;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.moviq-nav a:hover {
+  color: var(--moviq-green);
+}
+
+.moviq-admin-button {
+  border: 1px solid var(--moviq-green);
+  background: transparent;
+  color: var(--moviq-green);
+  padding: 10px 19px;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.moviq-admin-button:hover {
+  background: var(--moviq-green);
+  color: #10120e;
+}
+
+/* HERO */
+
+.moviq-hero {
+  min-height: 370px;
+  display: flex;
+  align-items: center;
+  padding: 48px 9%;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 8, 5, .94),
+      rgba(5, 8, 5, .72),
+      rgba(5, 8, 5, .30)
+    ),
+    url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1900&q=85")
+    center / cover no-repeat;
+}
+
+.moviq-hero-content {
+  max-width: 650px;
+}
+
+.moviq-eyebrow {
+  color: var(--moviq-green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0 0 13px;
+}
+
+.moviq-hero h1 {
+  color: #ffffff;
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.08;
+  letter-spacing: -1.8px;
+  margin: 0 0 17px;
+  font-weight: 900;
+}
+
+.moviq-hero h1 span {
+  color: var(--moviq-green);
+}
+
+.moviq-hero-content > p:not(.moviq-eyebrow) {
+  max-width: 460px;
+  color: #e0e5dc;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 23px;
+}
+
+.moviq-primary-button,
+.moviq-submit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 23px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--moviq-green);
+  color: #10120e !important;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.moviq-primary-button:hover,
+.moviq-submit-button:hover {
+  background: #c0ff51;
+  transform: translateY(-1px);
+}
+
+/* ABOUT AND LOCATION */
+
+.moviq-about {
+  padding: 38px 9%;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 35px;
+  background: #101410;
+}
+
+.moviq-about h2,
+.moviq-section-heading h2,
+.moviq-registration-intro h2 {
+  color: #ffffff;
+  font-size: clamp(25px, 3vw, 34px);
+  margin: 0 0 13px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.moviq-about > div:first-child > p:last-child,
+.moviq-registration-intro > p:not(.moviq-eyebrow) {
+  max-width: 600px;
+  color: var(--moviq-muted);
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.moviq-location-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: #171e15;
+  border: 1px solid #394331;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.moviq-location-icon {
+  color: var(--moviq-green);
+  font-size: 27px;
+  flex-shrink: 0;
+}
+
+.moviq-location-card h3 {
+  color: #ffffff;
+  margin: 0 0 7px;
+  font-size: 15px;
+}
+
+.moviq-location-card p {
+  color: #d0d8ca;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 5px 0 12px;
+}
+
+.moviq-location-hint {
+  display: inline-block;
+  color: var(--moviq-green);
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+/* MEMBERSHIP PLANS */
+
+.moviq-plans-section {
+  padding: 42px 7% 48px;
+  background: #090b09;
+}
+
+.moviq-section-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.moviq-section-heading h2 {
+  margin-bottom: 8px;
+}
+
+.moviq-section-heading > p:last-child {
+  color: var(--moviq-muted);
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.moviq-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.moviq-plan-card {
+  position: relative;
+  background: #171c16;
+  border: 1px solid #343d30;
+  border-radius: 12px;
+  padding: 22px 21px;
+  min-width: 0;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .16);
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.moviq-plan-card:hover {
+  transform: translateY(-4px);
+  border-color: #6e9c37;
+}
+
+.moviq-plan-popular {
+  border: 1.5px solid var(--moviq-green);
+}
+
+.moviq-popular-label {
+  display: inline-block;
+  color: #10120e;
+  background: var(--moviq-green);
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 11px;
+}
+
+.moviq-plan-card h3 {
+  color: #ffffff;
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.moviq-plan-price {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--moviq-green);
+  overflow-wrap: anywhere;
+}
+
+.moviq-plan-duration {
+  color: var(--moviq-muted);
+  font-size: 11px;
+  margin: 4px 0 14px;
+}
+
+.moviq-plan-card ul,
+.moviq-details-modal ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 17px;
+}
+
+.moviq-plan-card li,
+.moviq-details-modal li {
+  color: #e0e5dc;
+  font-size: 11px;
+  padding: 8px 0;
+  border-bottom: 1px solid #30372c;
+}
+
+.moviq-plan-card li::before,
+.moviq-details-modal li::before {
+  content: "✓";
+  color: var(--moviq-green);
+  margin-right: 9px;
+  font-weight: 900;
+}
+
+.moviq-details-button,
+.moviq-choose-button {
+  width: 100%;
+  min-height: 38px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+.moviq-details-button {
+  background: transparent;
+  border: 1px solid #56614f;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.moviq-details-button:hover {
+  border-color: var(--moviq-green);
+  color: var(--moviq-green);
+}
+
+.moviq-choose-button {
+  background: var(--moviq-green);
+  color: #10120e;
+  border: 1px solid var(--moviq-green);
+}
+
+.moviq-choose-button:hover {
+  background: #c0ff51;
+}
+
+/* REGISTRATION */
+
+.moviq-registration-section {
+  padding: 65px 9%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: start;
+  background: #111610;
+}
+
+.moviq-registration-intro {
+  padding-top: 15px;
+}
+
+.moviq-registration-intro .moviq-details-button {
+  max-width: 220px;
+  margin-bottom: 25px;
+}
+
+.moviq-selected-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 23px;
+  padding: 18px;
+  background: #1a2118;
+  border: 1px solid #394331;
+  border-left: 3px solid var(--moviq-green);
+  border-radius: 8px;
+}
+
+.moviq-selected-plan span {
+  color: var(--moviq-muted);
+  font-size: 11px;
+}
+
+.moviq-selected-plan strong {
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.moviq-selected-plan b {
+  color: var(--moviq-green);
+  font-size: 13px;
+}
+
+.moviq-registration-form {
+  background: #191f18;
+  border: 1px solid #374232;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .18);
+}
+
+.moviq-registration-form h3 {
+  color: #ffffff;
+  margin: 0 0 7px;
+  font-size: 21px;
+}
+
+.moviq-form-subtitle {
+  color: var(--moviq-muted);
+  font-size: 12px;
+  margin: 0 0 20px;
+}
+
+.moviq-registration-form label {
+  display: block;
+  color: #e5e9e1;
+  font-size: 11px;
+  font-weight: 700;
+  margin: 14px 0 7px;
+}
+
+.moviq-registration-form input,
+.moviq-registration-form select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  color: #ffffff;
+  background: #101410;
+  border: 1px solid #414b3c;
+  border-radius: 6px;
+  outline: none;
+  font-size: 12px;
+}
+
+.moviq-registration-form input:focus,
+.moviq-registration-form select:focus {
+  border-color: var(--moviq-green);
+  box-shadow: 0 0 0 3px rgba(169, 239, 38, .10);
+}
+
+.moviq-registration-form input::placeholder {
+  color: #899184;
+}
+
+.moviq-registration-form select option {
+  background: #151a14;
+  color: #ffffff;
+}
+
+.moviq-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.moviq-form-error {
+  color: #ff9292;
+  font-size: 12px;
+  margin: 14px 0 0;
+}
+
+.moviq-registration-form .moviq-submit-button {
+  width: 100%;
+  margin-top: 21px;
+}
+
+.moviq-form-footnote {
+  color: var(--moviq-muted);
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+
+/* FOOTER */
+
+.moviq-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 23px 9%;
+  background: #080a08;
+  border-top: 1px solid #293026;
+  color: var(--moviq-muted);
+  font-size: 10px;
+}
+
+.moviq-footer strong {
+  color: var(--moviq-green);
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+/* PLAN DETAILS MODAL */
+
+.moviq-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, .78);
+}
+
+.moviq-details-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  background: #171c16;
+  border: 1px solid #46503f;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+}
+
+.moviq-modal-close {
+  position: absolute;
+  top: 11px;
+  right: 15px;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.moviq-details-modal h2 {
+  color: #ffffff;
+  margin: 0 0 12px;
+  font-size: 25px;
+}
+
+.moviq-modal-price {
+  color: var(--moviq-green);
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.moviq-modal-price small {
+  color: var(--moviq-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.moviq-details-modal .moviq-submit-button {
+  width: 100%;
+}
+
+/* SUCCESS SCREEN */
+
+.moviq-success-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  background: #0b0e0a;
+  color: #ffffff;
+}
+
+.moviq-success-card {
+  width: 100%;
+  max-width: 510px;
+  text-align: center;
+  padding: 42px 32px;
+  border: 1px solid #394433;
+  border-radius: 13px;
+  background: #151a14;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, .25);
+}
+
+.moviq-success-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: var(--moviq-green);
+  color: #10120e;
+  font-size: 29px;
+  font-weight: 900;
+}
+
+.moviq-success-card h1 {
+  color: #ffffff;
+  font-size: 27px;
+  margin: 0 0 14px;
+}
+
+.moviq-success-card > p:not(.moviq-eyebrow) {
+  color: var(--moviq-muted);
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.moviq-pending-note {
+  margin: 21px 0;
+  padding: 15px;
+  background: #20271d;
+  border: 1px solid #394331;
+  border-radius: 7px;
+  color: #e0e8da;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.moviq-pending-note strong {
+  color: var(--moviq-green);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .moviq-public-header {
+    padding: 0 4%;
+  }
+
+  .moviq-nav {
+    gap: 15px;
+  }
+
+  .moviq-about,
+  .moviq-registration-section {
+    padding-left: 5%;
+    padding-right: 5%;
+    gap: 25px;
+  }
+
+  .moviq-plans-section {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .moviq-plans-grid {
+    gap: 12px;
+  }
+
+  .moviq-plan-card {
+    padding: 18px 15px;
+  }
+}
+
+@media (max-width: 650px) {
+  .moviq-public-header {
+    min-height: 70px;
+    flex-wrap: wrap;
+    padding: 13px 5%;
+  }
+
+  .moviq-brand {
+    font-size: 21px;
+  }
+
+  .moviq-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    overflow-x: auto;
+    font-size: 11px;
+  }
+
+  .moviq-admin-button {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+
+  .moviq-hero {
+    min-height: 330px;
+    padding: 45px 7%;
+  }
+
+  .moviq-hero h1 {
+    font-size: 39px;
+  }
+
+  .moviq-about,
+  .moviq-registration-section {
+    grid-template-columns: 1fr;
+    padding: 42px 6%;
+  }
+
+  .moviq-plans-section {
+    padding: 42px 6%;
+  }
+
+  .moviq-plans-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+
+  .moviq-plan-card {
+    padding: 22px;
+  }
+
+  .moviq-registration-form {
+    padding: 22px;
+  }
+
+  .moviq-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .moviq-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .moviq-hero h1 {
+    font-size: 34px;
+  }
+}
+.moviq-location-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 25px 30px;
+  background: rgba(20, 24, 18, 0.95);
+  border: 1px solid rgba(169, 239, 38, 0.3);
+  border-radius: 16px;
+  max-width: 480px;
+}
+
+.moviq-location-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(169, 239, 38, 0.12);
+  border-radius: 14px;
+  font-size: 26px;
+}
+
+.moviq-location-info h3 {
+  color: #fff;
+  font-size: 19px;
+  margin: 0 0 6px;
+}
+
+.moviq-location-info p {
+  color: #A9EF26;
+  font-size: 16px;
+  margin: 0 0 15px;
+}
+
+.moviq-hours {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.moviq-hours span {
+  color: #A9EF26;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.moviq-hours strong {
+  color: #fff;
+  font-size: 15px;
+}
